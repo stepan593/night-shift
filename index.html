@@ -8,6 +8,12 @@
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
   <body>
+    <script>
+      // A refused mouse capture (Esc followed by a quick click, an unfocused tab) is harmless,
+      // but Unity's default page reports it as a crash.
+      const nativeAlert = window.alert.bind(window);
+      window.alert = (message) => /pointer lock|exited the lock/i.test(message) ? console.warn(message) : nativeAlert(message);
+    </script>
     <div id="unity-container" class="unity-desktop">
       <div id="unity-fullscreen-container">
         <canvas id="unity-canvas" width="1280" height="720" tabindex="-1"></canvas>
